@@ -13,6 +13,7 @@ Reusable open-source skills (runbooks, helper scripts, and templates) for Gemini
 - **[`grok-imagine-drive`](./skills/grok-imagine-drive/SKILL.md)** — Drive Grok Imagine (`grok.com/imagine`) through a browser to generate or edit images, manage multi-character reference strips, download reliably by post ID, and check account usage.
 - **[`flow-music-drive`](./skills/flow-music-drive/SKILL.md)** — Drive Google Flow Music (`flowmusic.app`) to generate original instrumental tracks and themes, capture direct `.m4a` stream URLs when menu downloads fail, and inspect loudness and spectrograms with `ffmpeg`.
 - **[`qwen-crop-edit`](./skills/qwen-crop-edit/SKILL.md)** — Fix small localized defects in finished images using a tight enlarged crop, a local Qwen edit pass, and a feathered paste-back mask (`crop_edit.py`).
+- **[`colab-credits`](./skills/colab-credits/SKILL.md)** — Check remaining Google Colab compute units, live burn rate (`CU/hr`), active sessions, and (optionally) the monthly renewal date for Google AI Pro / Ultra or standalone Colab subscriptions.
 
 ### Sample Outputs (`minimax-h3-colab`)
 
