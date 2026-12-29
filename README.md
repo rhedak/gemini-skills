@@ -1,6 +1,10 @@
 # gemini-skills
 
+![gemini-skills banner](./docs/og-banner.jpg)
+
 Reusable open-source skills (runbooks, helper scripts, and templates) for Gemini / Antigravity agents.
+
+**Site:** [rhedak.github.io/gemini-skills](https://rhedak.github.io/gemini-skills/)
 
 ## Included Skills
 
