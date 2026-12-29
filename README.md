@@ -26,6 +26,8 @@ Watch the sample videos (`512×288`, `22` frames / `0.92s` @ `24 fps`, `h264` + 
 | First+Last Frame (`fl2v`) | `h3_fl2v_test_00001_.mp4` | ~15s *(warm)* | Smooth transition to a horizontally flipped target frame |
 | Reference-to-Video (`r2v`) | `h3_r2v_test_00001_.mp4` | ~15s *(warm)* | Same paper boat placed on a moonlit pond with fireflies |
 
+For the Claude Code versions of skills (runbooks for safe cleanup, long multi-agent runs, and thesaurus checks), see **[rhedak/claude-skills](https://github.com/rhedak/claude-skills)**.
+
 ## Installation
 
 ### Global (all projects on this machine)
