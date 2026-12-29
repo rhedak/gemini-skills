@@ -6,13 +6,13 @@
   <title>gemini-skills — Reusable Skills for Gemini &amp; Antigravity Agents</title>
   <meta name="description" content="Open-source MIT-licensed skills, runbooks, and CLI helpers for Gemini and Antigravity agents." />
   <meta property="og:title" content="gemini-skills — Reusable Skills for Gemini &amp; Antigravity Agents" />
-  <meta property="og:description" content="Open-source MIT-licensed skills, runbooks, and CLI helpers for cloud video generation, browser-driven image &amp; music tools, and localized image repair." />
+  <meta property="og:description" content="Open-source MIT-licensed skills, runbooks, and CLI helpers for media generation, Qwen Cloud image/video tools, audiobooks, writing checks, and multi-agent orchestration." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rhedak.github.io/gemini-skills/" />
   <meta property="og:image" content="https://rhedak.github.io/gemini-skills/og-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="gemini-skills — Reusable Skills for Gemini &amp; Antigravity Agents" />
-  <meta name="twitter:description" content="Open-source MIT-licensed skills, runbooks, and CLI helpers for cloud video generation, browser-driven image &amp; music tools, and localized image repair." />
+  <meta name="twitter:description" content="Open-source MIT-licensed skills, runbooks, and CLI helpers for media generation, Qwen Cloud image/video tools, audiobooks, writing checks, and multi-agent orchestration." />
   <meta name="twitter:image" content="https://rhedak.github.io/gemini-skills/og-banner.jpg" />
   <style>
     :root {
@@ -368,10 +368,11 @@
       <h1>Reusable <span class="gradient-text">Gemini Skills</span> for Media &amp; Automation</h1>
       <p class="subtitle">
         Curated runbooks, Python CLI helpers, and Colab templates for Gemini and Antigravity agents —
-        covering cloud video generation, browser-driven image/music tools, and localized image repair.
+        covering cloud video generation, browser-driven image/music tools, Qwen Cloud editing,
+        audiobook production, writing checks, and multi-agent workflows.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#skills">Explore 6 Skills</a>
+        <a class="btn btn-primary" href="#skills">Explore 13 Skills</a>
         <a class="btn" href="#samples">Watch MiniMax H3 Samples</a>
         <a class="btn" href="https://github.com/rhedak/gemini-skills" target="_blank" rel="noopener">View on GitHub</a>
       </div>
@@ -493,6 +494,134 @@
             <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/colab-credits ~/.gemini/config/skills/colab-credits">Copy symlink</button>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>qwen-cloud</h3>
+            <span class="tag">Image</span>
+          </div>
+          <p>
+            Edit or translate a picture via Qwen Cloud and remove flat magenta backgrounds locally.
+            Bundles its Python scripts in <code>scripts/</code>.
+          </p>
+          <div class="meta-list">
+            <span class="pill">qwen-cloud-edit.py</span>
+            <span class="pill">cutout.py</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/qwen-cloud/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/qwen-cloud ~/.gemini/config/skills/qwen-cloud">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>happy-wan</h3>
+            <span class="tag">Video</span>
+          </div>
+          <p>
+            Make one HappyWan video clip from a picture on Qwen Cloud's Token Plan.
+            Interactive use only, one clip per request; requires <code>qwen-cloud</code>.
+          </p>
+          <div class="meta-list">
+            <span class="pill">qwen-cloud-video.py</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/happy-wan/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/happy-wan ~/.gemini/config/skills/happy-wan">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>safe-cleanup</h3>
+            <span class="tag">Utility</span>
+          </div>
+          <p>
+            Delete temp and scratch files via Python <code>shutil</code>/<code>pathlib</code> instead of
+            <code>rm -rf</code>, avoiding destructive globs and shell delete-command prompts.
+          </p>
+          <div class="meta-list">
+            <span class="pill">SKILL.md</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/safe-cleanup/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/safe-cleanup ~/.gemini/config/skills/safe-cleanup">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>orchestrator</h3>
+            <span class="tag">Workflow</span>
+          </div>
+          <p>
+            Run long multi-step investigations with Antigravity subagents: pick the cheapest capable
+            <code>TypeName</code>/<code>Model</code>, keep decisions in the main session, and measure against written predictions.
+          </p>
+          <div class="meta-list">
+            <span class="pill">invoke_subagent</span>
+            <span class="pill">run_workflow</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/orchestrator/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/orchestrator ~/.gemini/config/skills/orchestrator">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>auto-thesaurus</h3>
+            <span class="tag">Writing</span>
+          </div>
+          <p>
+            Find repeated words in a draft, inspect offline synonym suggestions, and run seeded entropy
+            passes with a local thesaurus tool (requires <code>uv</code> and <code>AUTO_THESAURUS_DIR</code>).
+          </p>
+          <div class="meta-list">
+            <span class="pill">AUTO_THESAURUS_DIR</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/auto-thesaurus/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/auto-thesaurus ~/.gemini/config/skills/auto-thesaurus">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>create-audiobook</h3>
+            <span class="tag">Audio</span>
+          </div>
+          <p>
+            Turn a story folder into MP3 chapters end to end: asks each decision via <code>ask_question</code>,
+            runs <code>audiobook-build</code>, and checks the output. Needs <code>audiobook_tts</code>.
+          </p>
+          <div class="meta-list">
+            <span class="pill">audiobook-build</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/create-audiobook/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/create-audiobook ~/.gemini/config/skills/create-audiobook">Copy symlink</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>audiobook-speakers</h3>
+            <span class="tag">Audio</span>
+          </div>
+          <p>
+            Tag a story's dialogue with <code>[[Speaker]]</code> tags for a multi-voice audiobook:
+            agree voices, lock clone prompts, and verify for missed narration. Needs <code>audiobook_tts</code>.
+          </p>
+          <div class="meta-list">
+            <span class="pill">tag_speakers.py</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/rhedak/gemini-skills/blob/main/skills/audiobook-speakers/SKILL.md" target="_blank" rel="noopener">Read SKILL.md →</a>
+            <button class="copy-btn" data-copy="ln -s /path/to/gemini-skills/skills/audiobook-speakers ~/.gemini/config/skills/audiobook-speakers">Copy symlink</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -572,6 +701,7 @@ ln -s /path/to/gemini-skills/skills/minimax-h3-colab \
   .agents/skills/minimax-h3-colab</code></pre>
         </div>
       </div>
+      <p class="section-desc" style="margin-top:24px">Claude Code versions of these skills live in <a href="https://github.com/rhedak/claude-skills" target="_blank" rel="noopener">rhedak/claude-skills</a>.</p>
     </section>
 
     <footer>

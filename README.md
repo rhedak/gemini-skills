@@ -13,7 +13,14 @@ Reusable open-source skills (runbooks, helper scripts, and templates) for Gemini
 - **[`grok-imagine-drive`](./skills/grok-imagine-drive/SKILL.md)** — Drive Grok Imagine (`grok.com/imagine`) through a browser to generate or edit images, manage multi-character reference strips, download reliably by post ID, and check account usage.
 - **[`flow-music-drive`](./skills/flow-music-drive/SKILL.md)** — Drive Google Flow Music (`flowmusic.app`) to generate original instrumental tracks and themes, capture direct `.m4a` stream URLs when menu downloads fail, and inspect loudness and spectrograms with `ffmpeg`.
 - **[`qwen-crop-edit`](./skills/qwen-crop-edit/SKILL.md)** — Fix small localized defects in finished images using a tight enlarged crop, a local Qwen edit pass, and a feathered paste-back mask (`crop_edit.py`).
+- **[`qwen-cloud`](./skills/qwen-cloud/SKILL.md)** — Edit or translate a picture with Qwen Cloud (`qwen-cloud-edit.py`) and cut out a flat magenta background locally (`cutout.py`). Bundles its helper scripts in `skills/qwen-cloud/scripts/`.
+- **[`happy-wan`](./skills/happy-wan/SKILL.md)** — Generate one HappyWan video clip from a picture on Qwen Cloud's Token Plan (`qwen-cloud-video.py`). Interactive use only, one clip per request; requires `qwen-cloud` installed.
 - **[`colab-credits`](./skills/colab-credits/SKILL.md)** — Check remaining Google Colab compute units, live burn rate (`CU/hr`), active sessions, and (optionally) the monthly renewal date for Google AI Pro / Ultra or standalone Colab subscriptions.
+- **[`safe-cleanup`](./skills/safe-cleanup/SKILL.md)** — Delete temp and scratch files via Python `shutil`/`pathlib` instead of `rm -rf`, avoiding destructive shell globs and delete-command confirmation prompts, with built-in safety guardrails.
+- **[`orchestrator`](./skills/orchestrator/SKILL.md)** — Run long multi-step investigations or fix campaigns with Antigravity subagents: pick the cheapest capable `TypeName`/`Model`, delegate diagnosis while keeping judgment in the main session, and measure against written predictions.
+- **[`auto-thesaurus`](./skills/auto-thesaurus/SKILL.md)** — Find repeated or overused words in a draft, get offline synonym suggestions, and run seeded entropy passes using the local `auto-thesaurus` tool.
+- **[`create-audiobook`](./skills/create-audiobook/SKILL.md)** — Turn a story folder into MP3 chapters end to end: asks each decision via `ask_question`, runs `audiobook-build`, and checks the result. Requires `audiobook_tts`.
+- **[`audiobook-speakers`](./skills/audiobook-speakers/SKILL.md)** — Tag a story's dialogue with `[[Speaker]]` tags for a multi-voice audiobook: agree the voice set, lock clone prompts, and verify for missed narration. Requires `audiobook_tts`.
 
 ### Sample Outputs (`minimax-h3-colab`)
 
@@ -26,7 +33,7 @@ Watch the sample videos (`512×288`, `22` frames / `0.92s` @ `24 fps`, `h264` + 
 | First+Last Frame (`fl2v`) | `h3_fl2v_test_00001_.mp4` | ~15s *(warm)* | Smooth transition to a horizontally flipped target frame |
 | Reference-to-Video (`r2v`) | `h3_r2v_test_00001_.mp4` | ~15s *(warm)* | Same paper boat placed on a moonlit pond with fireflies |
 
-For the Claude Code versions of skills (runbooks for safe cleanup, long multi-agent runs, and thesaurus checks), see **[rhedak/claude-skills](https://github.com/rhedak/claude-skills)**.
+For the Claude Code versions of these skills, see **[rhedak/claude-skills](https://github.com/rhedak/claude-skills)** ([site](https://rhedak.github.io/claude-skills/)).
 
 ## Installation
 
@@ -47,6 +54,12 @@ Symlink or copy into a project's `.agents/skills/` directory:
 mkdir -p .agents/skills
 ln -s /path/to/gemini-skills/skills/minimax-h3-colab .agents/skills/minimax-h3-colab
 ```
+
+### Additional setup for specific skills
+
+- **`auto-thesaurus`**: install [uv](https://docs.astral.sh/uv/), clone [rhedak/auto-thesaurus](https://github.com/rhedak/auto-thesaurus), and export `AUTO_THESAURUS_DIR=/path/to/auto-thesaurus`.
+- **`qwen-cloud` & `happy-wan`**: set `QWEN_CLOUD_FREE_KEY` (`sk-ws-`, for `qwen-cloud-edit.py`) and/or `QWEN_CLOUD_PLAN_KEY` (`sk-sp-`, for `qwen-cloud-video.py`), or store them in macOS Keychain (`qwen-cloud-free-key`, `qwen-cloud-plan-key`). Install `numpy` and `pillow` for `cutout.py`. Install `qwen-cloud` before `happy-wan`, since both share its `scripts/` folder.
+- **`create-audiobook` & `audiobook-speakers`**: clone [rhedak/audiobook_tts](https://github.com/rhedak/audiobook_tts) and run `uv sync --extra omnivoice --extra heteronyms` in its root.
 
 ## License
 
