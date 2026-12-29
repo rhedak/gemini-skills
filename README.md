@@ -5,6 +5,10 @@ Reusable open-source skills (runbooks, helper scripts, and templates) for Gemini
 ## Included Skills
 
 - **[`minimax-h3-colab`](./skills/minimax-h3-colab/SKILL.md)** — Generate synchronized video and 32 kHz stereo audio with [MiniMax H3](https://huggingface.co/Comfy-Org/MiniMax-H3) running on Google Colab via the ComfyUI REST API (supports `t2v`, `i2v`, `fl2v`, and `r2v` modes). Includes a ready-to-upload Colab notebook and a standalone Python CLI client.
+- **[`gemini-imagine-drive`](./skills/gemini-imagine-drive/SKILL.md)** — Drive Gemini Image Mode (`gemini.google.com`) through a browser to generate or edit images with optional reference images, safely file downloads, and stitch two `3:4` halves into a `1600×1200` split panel.
+- **[`grok-imagine-drive`](./skills/grok-imagine-drive/SKILL.md)** — Drive Grok Imagine (`grok.com/imagine`) through a browser to generate or edit images, manage multi-character reference strips, download reliably by post ID, and check account usage.
+- **[`flow-music-drive`](./skills/flow-music-drive/SKILL.md)** — Drive Google Flow Music (`flowmusic.app`) to generate original instrumental tracks and themes, capture direct `.m4a` stream URLs when menu downloads fail, and inspect loudness and spectrograms with `ffmpeg`.
+- **[`qwen-crop-edit`](./skills/qwen-crop-edit/SKILL.md)** — Fix small localized defects in finished images using a tight enlarged crop, a local Qwen edit pass, and a feathered paste-back mask (`crop_edit.py`).
 
 ### Sample Outputs (`minimax-h3-colab`)
 
