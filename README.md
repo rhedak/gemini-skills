@@ -19,6 +19,7 @@ Reusable open-source skills (runbooks, helper scripts, and templates) for Gemini
 - **[`safe-cleanup`](./skills/safe-cleanup/SKILL.md)** — Delete temp and scratch files via Python `shutil`/`pathlib` instead of `rm -rf`, avoiding destructive shell globs and delete-command confirmation prompts, with built-in safety guardrails.
 - **[`orchestrator`](./skills/orchestrator/SKILL.md)** — Run long multi-step investigations or fix campaigns with Antigravity subagents: pick the cheapest capable `TypeName`/`Model`, delegate diagnosis while keeping judgment in the main session, and measure against written predictions.
 - **[`auto-thesaurus`](./skills/auto-thesaurus/SKILL.md)** — Find repeated or overused words in a draft, get offline synonym suggestions, and run seeded entropy passes using the local `auto-thesaurus` tool.
+- **[`omnivoice`](./skills/omnivoice/SKILL.md)** — Speech with the local OmniVoice model: design a voice from attributes, lock it, speak single lines or batches, and check takes by transcription. Apple Silicon; needs `audiobook_tts`.
 - **[`create-audiobook`](./skills/create-audiobook/SKILL.md)** — Turn a story folder into MP3 chapters end to end: asks each decision via `ask_question`, runs `audiobook-build`, and checks the result. Requires `audiobook_tts`.
 - **[`audiobook-speakers`](./skills/audiobook-speakers/SKILL.md)** — Tag a story's dialogue with `[[Speaker]]` tags for a multi-voice audiobook: agree the voice set, lock clone prompts, and verify for missed narration. Requires `audiobook_tts`.
 
@@ -59,6 +60,7 @@ ln -s /path/to/gemini-skills/skills/minimax-h3-colab .agents/skills/minimax-h3-c
 
 - **`auto-thesaurus`**: install [uv](https://docs.astral.sh/uv/), clone [rhedak/auto-thesaurus](https://github.com/rhedak/auto-thesaurus), and export `AUTO_THESAURUS_DIR=/path/to/auto-thesaurus`.
 - **`qwen-cloud` & `happy-wan`**: set `QWEN_CLOUD_FREE_KEY` (`sk-ws-`, for `qwen-cloud-edit.py`) and/or `QWEN_CLOUD_PLAN_KEY` (`sk-sp-`, for `qwen-cloud-video.py`), or store them in macOS Keychain (`qwen-cloud-free-key`, `qwen-cloud-plan-key`). Install `numpy` and `pillow` for `cutout.py`. Install `qwen-cloud` before `happy-wan`, since both share its `scripts/` folder.
+- **`omnivoice`**: clone [rhedak/audiobook_tts](https://github.com/rhedak/audiobook_tts) into `~/git` and run `uv sync --extra omnivoice` in its root.
 - **`create-audiobook` & `audiobook-speakers`**: clone [rhedak/audiobook_tts](https://github.com/rhedak/audiobook_tts) and run `uv sync --extra omnivoice --extra heteronyms` in its root.
 
 ## License
